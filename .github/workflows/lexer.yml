@@ -1,0 +1,30 @@
+name: Lexer smoke test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run the sample with Java 21
+        working-directory: src
+        run: |
+          set -o pipefail
+          "${JAVA_HOME_21_X64}/bin/java" Parser.java test.txt > "$RUNNER_TEMP/lexer-output.txt"
+          head -n 4 "$RUNNER_TEMP/lexer-output.txt" > "$RUNNER_TEMP/lexer-start.txt"
+          diff -u "$RUNNER_TEMP/lexer-start.txt" - <<'EXPECTED'
+          Keyword (class) - Line 1, Column 1
+          Identifier (MyClass) - Line 1, Column 7
+          Keyword (begin) - Line 1, Column 15
+          Keyword (int) - Line 2, Column 1
+          EXPECTED
