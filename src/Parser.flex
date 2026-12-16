@@ -47,11 +47,11 @@ Comment_Text      = [^\r\n]*
     
     /****Separator****/
     "("                 { System.out.println("Left Parenthesis (() - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
-    ")"                 { System.out.println("Right Parenthesis (() - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
-    "["                 { System.out.println("Left Brackets (() - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
-    "]"                 { System.out.println("Right Parenthesis (() - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
-    "{"                 { System.out.println("Left Acolades (() - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
-    "}"                 { System.out.println("Right Acolades (() - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
+    ")"                 { System.out.println("Right Parenthesis ()) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
+    "["                 { System.out.println("Left Bracket ([) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
+    "]"                 { System.out.println("Right Bracket (]) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
+    "{"                 { System.out.println("Left Brace ({) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
+    "}"                 { System.out.println("Right Brace (}) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
     "."                 { System.out.println("Dot (.) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
     ","                 { System.out.println("Comma (,) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
     ";"                 { System.out.println("Semicolon (;) - Line %d, Column %d".formatted(yyline+1, yycolumn+1));}
@@ -72,7 +72,7 @@ Comment_Text      = [^\r\n]*
     
     /*Comment*/
     "//" {Comment_Text} {}
-    "/*" [^"*/"]* "*/"  { }
+    "/*" ~"*/"          { }
     
     /****Integer numbers****/
     {Integer}  { System.out.println("Integer Literal (%s) - Line %d, Column %d".formatted(yytext(), yyline+1, yycolumn+1)); }

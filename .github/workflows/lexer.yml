@@ -28,3 +28,16 @@ jobs:
           Keyword (begin) - Line 1, Column 15
           Keyword (int) - Line 2, Column 1
           EXPECTED
+      - name: Check brackets and block comments
+        working-directory: src
+        run: |
+          set -o pipefail
+          printf '[ ] { }\n/* a * b / c */ x\n' > "$RUNNER_TEMP/tokens.txt"
+          "${JAVA_HOME_21_X64}/bin/java" Parser.java "$RUNNER_TEMP/tokens.txt" | diff -u - <(cat <<'EXPECTED'
+          Left Bracket ([) - Line 1, Column 1
+          Right Bracket (]) - Line 1, Column 3
+          Left Brace ({) - Line 1, Column 5
+          Right Brace (}) - Line 1, Column 7
+          Identifier (x) - Line 2, Column 17
+          EXPECTED
+          )
